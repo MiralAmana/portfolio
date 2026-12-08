@@ -116,6 +116,16 @@ const en = {
     ]
   },
   contact: { line1: 'Have a problem to solve?', line2: "Let's build the solution.", email: 'Email' },
+  share: {
+    button: 'Share',
+    title: 'Scan to open my portfolio',
+    hint: 'Point your phone camera at the code.',
+    qrAlt: 'QR code linking to the portfolio',
+    copy: 'Copy link',
+    copied: 'Link copied',
+    native: 'Share…',
+    download: 'Download QR'
+  },
   footer: { tagline: 'AI · Data · Software · Mathematics' },
   notFound: { title: "This page doesn't exist", back: '← Back home' }
 };
@@ -219,6 +229,16 @@ const fr: typeof en = {
     ]
   },
   contact: { line1: 'Un problème à résoudre ?', line2: 'Construisons la solution.', email: 'E-mail' },
+  share: {
+    button: 'Partager',
+    title: 'Scannez pour ouvrir mon portfolio',
+    hint: "Pointez l'appareil photo de votre téléphone vers le code.",
+    qrAlt: 'QR code menant au portfolio',
+    copy: 'Copier le lien',
+    copied: 'Lien copié',
+    native: 'Partager…',
+    download: 'Télécharger le QR'
+  },
   footer: { tagline: 'IA · Data · Logiciel · Mathématiques' },
   notFound: { title: "Cette page n'existe pas", back: "← Retour à l'accueil" }
 };

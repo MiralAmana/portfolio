@@ -1,0 +1,149 @@
+---
+// Share dialog: a QR code of the portfolio URL, generated at build time (no runtime
+// dependency, works offline once the page is loaded). Any element with
+// `data-share-open` on the page opens it.
+import QRCode from 'qrcode';
+import { homePath, t, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const s = t(lang).share;
+
+const site = Astro.site ?? new URL('https://charlizeportofolio.netlify.app');
+const url = new URL(homePath(lang), site).href;
+const displayUrl = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+// Dark-on-white with a quiet zone: the most reliable combination for phone cameras,
+// even in a dim event room.
+const qrSvg = await QRCode.toString(url, {
+  type: 'svg',
+  errorCorrectionLevel: 'M',
+  margin: 2,
+  color: { dark: '#050506', light: '#ffffff' }
+});
+---
+
+<dialog
+  id="share-dialog"
+  aria-labelledby="share-title"
+  class="share-dialog m-auto w-[calc(100%-2rem)] max-w-sm rounded-3xl border border-line bg-[rgba(12,12,14,0.96)] p-0 text-ink shadow-glass backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+>
+  <div class="relative flex flex-col items-center gap-6 px-6 pb-8 pt-12 sm:px-8">
+    <button
+      type="button"
+      data-share-close
+      aria-label={t(lang).common.close}
+      class="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:text-ink"
+    >
+      <span aria-hidden="true" class="text-xl leading-none">×</span>
+    </button>
+
+    <h2 id="share-title" class="text-center font-display text-2xl font-light leading-tight">{s.title}</h2>
+
+    <div class="w-full max-w-[280px] rounded-2xl bg-white p-3" role="img" aria-label={s.qrAlt}>
+      <Fragment set:html={qrSvg} />
+    </div>
+
+    <p class="text-center text-sm text-muted">{s.hint}</p>
+
+    <p class="label-mono select-all break-all text-center !text-ink !tracking-[0.12em]">{displayUrl}</p>
+
+    <div class="flex w-full flex-col gap-3">
+      <button
+        type="button"
+        data-share-native
+        hidden
+        class="share-btn rounded-full bg-ink px-5 text-bg"
+      >
+        {s.native}
+      </button>
+      <button
+        type="button"
+        data-share-copy
+        data-url={url}
+        data-label={s.copy}
+        data-copied={s.copied}
+        class="share-btn rounded-full border border-line px-5 text-ink hover:border-accent"
+        aria-live="polite"
+      >
+        {s.copy}
+      </button>
+      <a
+        href="/qr/portfolio-qr.png"
+        download="QR_Portfolio_Charlize.png"
+        class="share-btn label-mono justify-center hover:text-ink"
+      >
+        {s.download} ↓
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .share-dialog :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, color 0.2s, opacity 0.2s;
+  }
+  .share-btn[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('share-dialog') as HTMLDialogElement | null;
+  const copyBtn = dialog?.querySelector<HTMLButtonElement>('[data-share-copy]');
+  const nativeBtn = dialog?.querySelector<HTMLButtonElement>('[data-share-native]');
+  const url = copyBtn?.dataset.url || location.origin;
+
+  document.querySelectorAll<HTMLElement>('[data-share-open]').forEach((el) =>
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      // Close the mobile menu first if the button lives in it.
+      document.getElementById('mobile-nav')?.classList.remove('open');
+      document.getElementById('mobile-nav-toggle')?.setAttribute('aria-expanded', 'false');
+      dialog?.showModal();
+    })
+  );
+
+  dialog?.querySelector('[data-share-close]')?.addEventListener('click', () => dialog.close());
+  // Click on the backdrop closes.
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  if (nativeBtn && typeof navigator.share === 'function') {
+    nativeBtn.hidden = false;
+    nativeBtn.addEventListener('click', () => {
+      navigator.share({ title: document.title, url }).catch(() => {});
+    });
+  }
+
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    copyBtn.textContent = copyBtn.dataset.copied || 'Copied';
+    setTimeout(() => (copyBtn.textContent = copyBtn.dataset.label || 'Copy'), 2000);
+  });
+
+  // Opening the site with #share (e.g. a bookmark on your own phone) shows the QR at once.
+  if (location.hash === '#share') dialog?.showModal();
+</script>

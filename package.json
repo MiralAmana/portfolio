@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "qr": "node scripts/generate-qr.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.0.0",
@@ -19,8 +20,10 @@
     "tailwindcss": "^4.1.2"
   },
   "devDependencies": {
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "qrcode": "^1.5.4",
     "typescript": "^5.6.3"
   }
 }

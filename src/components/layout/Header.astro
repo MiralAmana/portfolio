@@ -36,6 +36,14 @@ const navLinks = [
           </a>
         ))
       }
+      <button
+        type="button"
+        data-share-open
+        class="label-mono inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 !text-ink hover:border-accent transition-colors duration-200"
+      >
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="0" y="0" width="5" height="5"/><rect x="7" y="0" width="5" height="5"/><rect x="0" y="7" width="5" height="5"/><rect x="7" y="7" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/></svg>
+        {s.share.button}
+      </button>
       <span class="h-4 w-px bg-line" aria-hidden="true"></span>
       <div class="flex items-center gap-2 label-mono" role="group" aria-label={s.common.language}>
         <span aria-current="true" class="text-ink" lang={lang}>{lang.toUpperCase()}</span>
@@ -53,6 +61,15 @@ const navLinks = [
       </div>
     </nav>
 
+    <div class="md:hidden flex items-center gap-1">
+    <button
+      type="button"
+      data-share-open
+      aria-label={s.share.button}
+      class="flex w-11 h-11 items-center justify-center text-ink"
+    >
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 12 12" fill="currentColor"><rect x="0" y="0" width="5" height="5"/><rect x="7" y="0" width="5" height="5"/><rect x="0" y="7" width="5" height="5"/><rect x="7" y="7" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/></svg>
+    </button>
     <button
       id="mobile-nav-toggle"
       aria-label={s.common.toggleNav}
@@ -63,6 +80,7 @@ const navLinks = [
       <span class="w-6 h-px bg-ink transition-all duration-300" data-bar="mid"></span>
       <span class="w-6 h-px bg-ink transition-all duration-300" data-bar="bottom"></span>
     </button>
+    </div>
   </div>
 
   <nav
