@@ -15,5 +15,5 @@ note: Private client project, no public repository.
 note_fr: Projet client privé, pas de dépôt public.
 screenshots: [/images/projects/havre-1.webp, /images/projects/havre-2.webp, /images/projects/havre-3.webp]
 video: /videos/havre-de-paix-demo.mp4
-order: 2
+order: 6
 ---

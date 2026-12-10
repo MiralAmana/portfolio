@@ -19,15 +19,15 @@ export function loc<T extends Record<string, any>>(data: T, key: string, lang: L
 
 const en = {
   meta: {
-    title: 'Charlize — AI, Data, Software, Mathematics',
+    title: 'Charlize — AI, Automation, Data, Software, Mathematics',
     description:
-      "I design and build software, data and AI solutions, from the problem to the working product. Portfolio of Charlize: web apps, desktop apps and AI-assisted tools."
+      "I design and build software, automation, data and AI solutions, from the problem to the working product. Portfolio of Charlize: web apps, desktop apps, automations and AI agents."
   },
   common: { skip: 'Skip to content', close: 'Close', toggleNav: 'Toggle navigation', primary: 'Primary', mobile: 'Mobile', language: 'Language' },
   nav: { mind: 'Expertise', learning: 'Learning', building: 'Work', lab: 'Lab', thoughts: 'Thoughts', about: 'About', contact: 'Contact' },
   hero: {
-    tagline: ['AI', 'DATA', 'SOFTWARE', 'MATHEMATICS'],
-    quote1: 'I build software, data and AI solutions.',
+    tagline: ['AI', 'AUTOMATION', 'DATA', 'SOFTWARE', 'MATHEMATICS'],
+    quote1: 'I build software, automation and AI solutions.',
     quote2: ' From the problem to the working product.',
     cta: 'See my work',
     resume: 'Download my CV',
@@ -60,7 +60,7 @@ const en = {
   building: {
     eyebrow: 'Selected work',
     title: 'Solutions I have built.',
-    intro: 'Real problems, real users: a web platform, a desktop app delivered to a client, and an online pharmacy.',
+    intro: 'Real problems, real users: AI-agent and automation tools, multi-school platforms, a desktop app delivered to a client, and an online pharmacy.',
     view: 'View project',
     experiments: 'Experiments',
     experimentsText: 'Small prototypes live in the Lab.',
@@ -110,9 +110,9 @@ const en = {
     title: "Hi, I'm Charlize.",
     facts: ['Data Science & AI · Master', 'Software Engineering · Licence', 'Based in Senegal'],
     paragraphs: [
-      'I build software, data and AI solutions: web platforms, desktop tools and AI-assisted applications, from understanding the problem to a working product.',
+      'I build software, automation, data and AI solutions: web platforms, desktop tools, AI agents and automated workflows, from understanding the problem to a working product.',
       'I start from the real need, then choose the tools. That is why I care about the foundations, mathematics, data and AI, behind what I ship.',
-      'My work ranges from an AI-assisted assessment platform to an offline management app delivered to a client.'
+      'My work ranges from an infrastructure of AI agents that builds applications and a job-application automation tool, to multi-school platforms and an offline management app delivered to a client.'
     ]
   },
   contact: { line1: 'Have a problem to solve?', line2: "Let's build the solution.", email: 'Email' },
@@ -132,15 +132,15 @@ const en = {
 
 const fr: typeof en = {
   meta: {
-    title: 'Charlize — IA, Data, Logiciel, Mathématiques',
+    title: 'Charlize — IA, Automatisation, Data, Logiciel, Mathématiques',
     description:
-      "Je conçois et construis des solutions logicielles, data et IA, du problème au produit fonctionnel. Portfolio de Charlize : applications web, applications de bureau et outils assistés par IA."
+      "Je conçois et construis des solutions logicielles, d'automatisation, data et IA, du problème au produit fonctionnel. Portfolio de Charlize : applications web, applications de bureau, automatisations et agents IA."
   },
   common: { skip: 'Aller au contenu', close: 'Fermer', toggleNav: 'Ouvrir ou fermer la navigation', primary: 'Principale', mobile: 'Mobile', language: 'Langue' },
   nav: { mind: 'Expertise', learning: 'Apprentissage', building: 'Réalisations', lab: 'Lab', thoughts: 'Réflexions', about: 'À propos', contact: 'Contact' },
   hero: {
-    tagline: ['IA', 'DATA', 'LOGICIEL', 'MATHÉMATIQUES'],
-    quote1: 'Je construis des solutions logicielles, data et IA.',
+    tagline: ['IA', 'AUTOMATISATION', 'DATA', 'LOGICIEL', 'MATHÉMATIQUES'],
+    quote1: "Je construis des solutions logicielles, d'automatisation et d'IA.",
     quote2: ' Du problème au produit fonctionnel.',
     cta: 'Voir mes réalisations',
     resume: 'Télécharger mon CV',
@@ -173,7 +173,7 @@ const fr: typeof en = {
   building: {
     eyebrow: 'Réalisations',
     title: "Des solutions que j'ai construites.",
-    intro: "De vrais problèmes, de vrais utilisateurs : une plateforme web, une application de bureau livrée à une cliente, et une pharmacie en ligne.",
+    intro: "De vrais problèmes, de vrais utilisateurs : des outils d'agents IA et d'automatisation, des plateformes multi-écoles, une application de bureau livrée à une cliente, et une pharmacie en ligne.",
     view: 'Voir le projet',
     experiments: 'Expériences',
     experimentsText: 'Les petits prototypes vivent dans le Lab.',
@@ -223,9 +223,9 @@ const fr: typeof en = {
     title: 'Salut, je suis Charlize.',
     facts: ['Data Science & IA · Master', 'Génie Logiciel · Licence', 'Basée au Sénégal'],
     paragraphs: [
-      "Je construis des solutions logicielles, data et IA : plateformes web, outils de bureau et applications assistées par IA, de la compréhension du problème jusqu'au produit fonctionnel.",
+      "Je construis des solutions logicielles, d'automatisation, data et IA : plateformes web, outils de bureau, agents IA et workflows automatisés, de la compréhension du problème jusqu'au produit fonctionnel.",
       "Je pars du besoin réel, puis je choisis les outils. C'est pourquoi je tiens aux fondations, mathématiques, data et IA, derrière ce que je livre.",
-      "Mon travail va d'une plateforme d'évaluation assistée par IA à une application de gestion hors-ligne livrée à une cliente."
+      "Mon travail va d'une infrastructure d'agents IA qui construit des applications et d'un outil d'automatisation des candidatures, à des plateformes multi-écoles et une application de gestion hors-ligne livrée à une cliente."
     ]
   },
   contact: { line1: 'Un problème à résoudre ?', line2: 'Construisons la solution.', email: 'E-mail' },
