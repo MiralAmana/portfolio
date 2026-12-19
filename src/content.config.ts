@@ -19,6 +19,8 @@ const projects = defineCollection({
     solution_fr: z.string().optional(),
     tech: z.array(z.string()).default([]),
     screenshots: z.array(z.string()).default([]),
+    /** Phone screenshots, shown side by side in the project dialog. */
+    mobile: z.array(z.string()).default([]),
     video: z.string().optional(),
     github: z.string().url().optional(),
     live: z.string().url().optional(),

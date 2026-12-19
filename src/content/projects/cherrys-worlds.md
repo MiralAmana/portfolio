@@ -14,6 +14,7 @@ tech: [TypeScript, Node.js 24, SQLite, Groq API, Vitest, Git, Tailscale, Linux]
 note: "Private repository."
 note_fr: "Dépôt privé."
 order: 1
+screenshots: [/images/projects/cherrys-1.webp, /images/projects/cherrys-2.webp, /images/projects/cherrys-3.webp]
 badge: "✓ 397 tests"
 badge_fr: "✓ 397 tests"
 ---

@@ -14,6 +14,8 @@ tech: [HTML, CSS, JavaScript, Google Apps Script, Google Sheets, Vercel]
 note: "In development."
 note_fr: "En développement."
 order: 7
+screenshots: [/images/projects/ndaje-1.webp, /images/projects/ndaje-2.webp]
+mobile: [/images/projects/ndaje-m1.webp, /images/projects/ndaje-m2.webp]
 badge: "✓ €0 hosting"
 badge_fr: "✓ 0 € d'hébergement"
 ---

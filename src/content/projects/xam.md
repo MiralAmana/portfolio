@@ -14,6 +14,7 @@ tech: [Next.js 16, React 19, TypeScript, FastAPI, SQLAlchemy, PostgreSQL 17, Doc
 note: "In development, no public repository yet."
 note_fr: "En développement, pas encore de dépôt public."
 order: 4
+screenshots: [/images/projects/xam-1.webp, /images/projects/xam-2.webp, /images/projects/xam-3.webp, /images/projects/xam-4.webp]
 badge: "✓ 301 tests"
 badge_fr: "✓ 301 tests"
 ---

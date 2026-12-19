@@ -144,6 +144,24 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
             )}
           </div>
 
+          {p.data.mobile.length > 0 && (
+            <div class="mt-10">
+              <p class="label-mono">{s.onPhone}</p>
+              <div class="mt-3 flex gap-4 overflow-x-auto pb-2">
+                {p.data.mobile.map((src, i) => (
+                  <img
+                    src={src}
+                    alt={s.shotAlt(p.data.name, p.data.screenshots.length + i + 1)}
+                    width="390"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-auto w-[180px] shrink-0 rounded-[1.75rem] border border-line sm:w-[200px]"
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
           <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
             {p.data.github && (
               <a href={p.data.github} target="_blank" rel="noopener noreferrer" class="label-mono text-ink hover:text-accent transition-colors">
