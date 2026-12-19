@@ -44,6 +44,10 @@ const s = t(lang).build;
   html.loading {
     overflow: hidden;
   }
+  /* The build hint replaces the hero's own scroll cue (they would overlap). */
+  .build .hero-scroll {
+    display: none !important;
+  }
 
   #construct-loader {
     position: fixed;
@@ -400,6 +404,25 @@ const s = t(lang).build;
     new MutationObserver(() => wake()).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
     let raf = 0, idle = 0, finale = 0;
+
+    // Keyboard visitors get the whole page at once: Tab must never land on something not yet built.
+    let keyboard = false;
+    const toKeyboard = () => {
+      if (keyboard) return;
+      keyboard = true;
+      if (!loaderDone) {
+        loaderDone = true;
+        autoStart = 0;
+        loader.style.opacity = '0';
+        root.classList.remove('loading');
+      }
+      wake();
+    };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Tab') toKeyboard(); });
+    document.addEventListener('focusin', (e) => {
+      const el = e.target as HTMLElement | null;
+      if (el && typeof el.matches === 'function' && el.matches(':focus-visible')) toKeyboard();
+    });
     const wake = () => { idle = 0; if (!raf) raf = requestAnimationFrame(frame); };
 
     function frame(now: number) {
@@ -429,7 +452,10 @@ const s = t(lang).build;
       let sum = 0, count = 0, autoBusy = false;
       for (const b of items) {
         if (b.hidden) { if (b.p !== 1) { b.p = 1; render(b); } continue; }
-        if (b.auto) {
+        if (keyboard) {
+          b.target = 1;
+          b.p = 1;
+        } else if (b.auto) {
           b.target = clamp((t - autoStart - b.t0) / b.dur);
           b.p = b.target;
           if (b.p < 1) autoBusy = true;
