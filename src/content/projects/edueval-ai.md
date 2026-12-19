@@ -16,4 +16,6 @@ live: https://miralamana.github.io/EduEval-AI/login
 screenshots: [/images/projects/edueval-1.webp, /images/projects/edueval-2.webp, /images/projects/edueval-3.webp]
 video: /videos/edueval-ai-demo.mp4
 order: 3
+badge: "✓ Live demo"
+badge_fr: "✓ Démo en ligne"
 ---

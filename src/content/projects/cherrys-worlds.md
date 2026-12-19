@@ -14,4 +14,6 @@ tech: [TypeScript, Node.js 24, SQLite, Groq API, Vitest, Git, Tailscale, Linux]
 note: "Private repository."
 note_fr: "Dépôt privé."
 order: 1
+badge: "✓ 397 tests"
+badge_fr: "✓ 397 tests"
 ---

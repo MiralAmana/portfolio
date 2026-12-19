@@ -17,4 +17,6 @@ note_fr: Pas encore de démo en ligne.
 screenshots: [/images/projects/pharma-1.webp, /images/projects/pharma-2.webp, /images/projects/pharma-3.webp]
 video: /videos/pharma-v2-demo.mp4
 order: 8
+badge: "✓ Secure prescriptions"
+badge_fr: "✓ Ordonnances sécurisées"
 ---

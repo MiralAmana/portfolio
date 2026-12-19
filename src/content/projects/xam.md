@@ -14,4 +14,6 @@ tech: [Next.js 16, React 19, TypeScript, FastAPI, SQLAlchemy, PostgreSQL 17, Doc
 note: "In development, no public repository yet."
 note_fr: "En développement, pas encore de dépôt public."
 order: 4
+badge: "✓ 301 tests"
+badge_fr: "✓ 301 tests"
 ---

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import ShareDialog from '../components/ui/ShareDialog.astro';
+import Construction from '../components/Construction.astro';
 import { altPath, t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -11,9 +12,11 @@ interface Props {
   lang?: Lang;
   /** Only the English home page redirects French-preferring visitors to /fr/. */
   autoRedirect?: boolean;
+  /** Home pages: the portfolio is built by cursors as the visitor scrolls. */
+  construct?: boolean;
 }
 
-const { lang = 'en', autoRedirect = false } = Astro.props;
+const { lang = 'en', autoRedirect = false, construct = false } = Astro.props;
 const strings = t(lang);
 const { title = strings.meta.title, description = strings.meta.description } = Astro.props;
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
@@ -50,7 +53,33 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Charlize" />
-    <meta name="theme-color" content="#050506" />
+    <meta name="theme-color" content="#1e140f" />
+    <script is:inline>
+      // Theme before first paint: saved choice, else the device setting. No flash of the wrong theme.
+      (function () {
+        var t;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'light' ? '#f7eee4' : '#1e140f');
+      })();
+    </script>
+    {
+      construct && (
+        <script is:inline>
+          // Build-on-scroll only with motion allowed. If the build script never starts, show the page anyway.
+          (function () {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var r = document.documentElement;
+            r.classList.add('build', 'loading');
+            setTimeout(function () {
+              if (!window.__buildReady) r.classList.remove('build', 'loading');
+            }, 5000);
+          })();
+        </script>
+      )
+    }
     {canonical && <link rel="canonical" href={canonical} />}
     {hrefEn && <link rel="alternate" hreflang="en" href={hrefEn} />}
     {hrefFr && <link rel="alternate" hreflang="fr" href={hrefFr} />}
@@ -92,6 +121,7 @@ const jsonLd = {
     </main>
     <Footer lang={lang} />
     <ShareDialog lang={lang} />
+    {construct && <Construction lang={lang} />}
     <script>
       const targets = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {

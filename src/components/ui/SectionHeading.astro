@@ -9,9 +9,9 @@ const { id, eyebrow, title, intro } = Astro.props;
 ---
 
 <header class="max-w-2xl reveal">
-  <p class="label-mono">{eyebrow}</p>
-  <h2 id={id} class="mt-4 font-display font-light text-4xl sm:text-5xl leading-[1.05] text-ink">
+  <p class="label-mono" data-build="text">{eyebrow}</p>
+  <h2 id={id} class="mt-4 font-display font-light text-4xl sm:text-5xl leading-[1.05] text-ink" data-build="text">
     {title}
   </h2>
-  {intro && <p class="mt-5 text-muted leading-relaxed">{intro}</p>}
+  {intro && <p class="mt-5 text-muted leading-relaxed" data-build="text">{intro}</p>}
 </header>

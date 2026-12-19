@@ -1,0 +1,507 @@
+---
+// "Le portfolio se construit sous vos yeux": a loader ("C." circled by cursors), then 15 cursors that
+// build the real page as the visitor scrolls (text typed, cards drawn, photo dropped), a discreet
+// progress bar, and a finale where every cursor circles the contact phrase.
+// Content is always in the HTML: without JS, or with reduced motion, the page shows normally.
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const s = t(lang).build;
+---
+
+<div id="construct-loader" aria-hidden="true" data-label={s.loading.toUpperCase()}>
+  <div class="cl-mark">C<span>.</span></div>
+  <div class="cl-label">{s.loading.toUpperCase()} · 0 %</div>
+</div>
+
+<div id="construct-layer" aria-hidden="true"></div>
+
+<div id="construct-hint" aria-hidden="true">{s.hint}</div>
+<div id="construct-progress" aria-hidden="true"><span></span></div>
+
+<style is:global>
+  /* Hidden states only exist while the construction runs (class set in <head>). */
+  .build [data-build] {
+    opacity: 0;
+  }
+  .build .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .build .hero-reveal,
+  .build .hero-letter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .build .bc {
+    visibility: hidden;
+  }
+  html.loading {
+    overflow: hidden;
+  }
+
+  #construct-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--color-bg);
+    transition: opacity 0.6s ease;
+  }
+  html.loading #construct-loader {
+    display: flex;
+  }
+  .cl-mark {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(8rem, 22vw, 15rem);
+    line-height: 1;
+    color: var(--color-ink);
+  }
+  .cl-mark span {
+    color: var(--color-pop);
+  }
+  .cl-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--color-muted);
+  }
+
+  #construct-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    pointer-events: none;
+    display: none;
+  }
+  .build #construct-layer {
+    display: block;
+  }
+  .cur {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 22px;
+    will-change: transform;
+    transition: opacity 0.3s ease;
+  }
+  .cur path {
+    fill: currentColor;
+    stroke: var(--color-bg);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  :root[data-theme='light'] .cur path {
+    stroke: #fff;
+  }
+  .sel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border: 1.5px dashed currentColor;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .bdg {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    white-space: nowrap;
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 14%, var(--color-card));
+    border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+    transition: opacity 0.5s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #construct-hint,
+  #construct-progress {
+    position: fixed;
+    left: 50%;
+    translate: -50% 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: none;
+  }
+  .build #construct-hint,
+  .build #construct-progress {
+    display: block;
+  }
+  #construct-hint {
+    bottom: 44px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+  #construct-progress {
+    bottom: 22px;
+    width: 160px;
+    height: 3px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  }
+  #construct-progress span {
+    display: block;
+    height: 100%;
+    background: var(--color-pop);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  @media (max-width: 640px) {
+    #construct-hint {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      bottom: 40px;
+    }
+  }
+</style>
+
+<script>
+  type Kind = 'text' | 'box' | 'img' | 'pop' | 'line';
+  interface B {
+    el: HTMLElement;
+    kind: Kind;
+    auto: boolean;
+    chars: HTMLElement[];
+    shown: number;
+    p: number;
+    target: number;
+    drawn: number;
+    top: number;
+    start: number;
+    span: number;
+    t0: number;
+    dur: number;
+    cursor: number;
+    parent: B | null;
+    idx: number;
+    hidden: boolean;
+    badge?: string;
+    badgeEl?: HTMLElement;
+    badgeShown: boolean;
+  }
+
+  const root = document.documentElement;
+  const W = window as unknown as { __buildReady?: boolean };
+
+  if (root.classList.contains('build')) {
+    W.__buildReady = true;
+    init();
+  }
+
+  function init() {
+    const DARK = ['#FF8FC4', '#FFB3D6', '#E5483B', '#FF6F61', '#7FA7FF', '#A8C4FF', '#4F7BE0', '#E8D3B9', '#C9A27E', '#D08A5A', '#F2C9A0', '#FF5FA8', '#D96C5F', '#93B4FF', '#F7DFC6'];
+    const LIGHT = ['#E0569A', '#FF8FC4', '#D23A2E', '#E85C4F', '#3D63C9', '#6C8FE6', '#2F4BA0', '#B08A63', '#8A5A3B', '#A0623A', '#C99470', '#E04B95', '#B9534A', '#5577D8', '#7B4A2D'];
+    const POOLS: Record<Kind, number[]> = {
+      text: [0, 1, 2, 3, 4, 5, 6],
+      box: [7, 8, 9, 10],
+      line: [10, 9, 8, 7],
+      img: [11, 12, 13, 14],
+      pop: [11, 12, 13, 14]
+    };
+
+    const layer = document.getElementById('construct-layer')!;
+    const loader = document.getElementById('construct-loader')!;
+    const loaderLabel = loader.querySelector<HTMLElement>('.cl-label')!;
+    const hint = document.getElementById('construct-hint')!;
+    const bar = document.querySelector<HTMLElement>('#construct-progress span')!;
+    const progressBox = document.getElementById('construct-progress')!;
+    const finaleTarget = document.getElementById('contact-title');
+    const N = window.innerWidth < 640 ? 9 : 15;
+    const sm = (x: number) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    const clamp = (x: number) => Math.max(0, Math.min(1, x));
+
+    // ——— cursors
+    const curs = Array.from({ length: N }, (_, i) => {
+      const c = document.createElement('div');
+      c.className = 'cur';
+      c.innerHTML = '<svg width="20" height="22" viewBox="0 0 22 24"><path d="M2 2 L2 19 L7 14.5 L10.5 22 L13.5 20.6 L10 13.4 L17 13.4 Z"/></svg>';
+      const sel = document.createElement('div');
+      sel.className = 'sel';
+      layer.append(sel, c);
+      return { el: c, sel, i, x: window.innerWidth / 2, y: window.innerHeight / 2, busy: false, color: '' };
+    });
+
+    // ——— build items
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-build]'));
+    const map = new Map<HTMLElement, B>();
+    const items: B[] = nodes.map((el) => {
+      const b: B = {
+        el, kind: (el.dataset.build as Kind) || 'pop', auto: !!el.closest('#hero, #site-header'),
+        chars: [], shown: -1, p: 0, target: 0, drawn: -1, top: 0, start: 0, span: 200, t0: 0, dur: 0.4,
+        cursor: -1, parent: null, idx: 0, hidden: false, badge: el.dataset.badge, badgeShown: false
+      };
+      map.set(el, b);
+      return b;
+    });
+    items.forEach((b) => {
+      const up = b.el.parentElement?.closest<HTMLElement>('[data-build]');
+      if (up && map.has(up)) b.parent = map.get(up)!;
+    });
+    const childCount = new Map<B, number>();
+    items.forEach((b) => {
+      if (b.parent) { const n = childCount.get(b.parent) || 0; b.idx = n; childCount.set(b.parent, n + 1); }
+    });
+
+    // Split typed text into one span per character (the text itself stays in the DOM).
+    items.filter((b) => b.kind === 'text').forEach((b) => {
+      const walker = document.createTreeWalker(b.el, NodeFilter.SHOW_TEXT);
+      const texts: Text[] = [];
+      while (walker.nextNode()) texts.push(walker.currentNode as Text);
+      texts.forEach((tn) => {
+        const str = tn.data.replace(/\s+/g, ' ');
+        if (!str.trim()) return;
+        const frag = document.createDocumentFragment();
+        for (const ch of str) {
+          const s = document.createElement('span');
+          s.textContent = ch;
+          s.className = 'bc';
+          frag.appendChild(s);
+          b.chars.push(s);
+        }
+        tn.replaceWith(frag);
+      });
+    });
+
+    // Auto (hero + header) timeline, two parallel groups.
+    const durOf = (b: B) => (b.kind === 'text' ? Math.min(1.6, Math.max(0.35, b.chars.length * 0.035)) : b.kind === 'box' ? 0.8 : b.kind === 'img' ? 1.1 : 0.35);
+    let gi = { head: 0, hero: 0 };
+    items.filter((b) => b.auto).forEach((b) => {
+      b.dur = durOf(b);
+      const g = b.el.closest('#site-header') ? 'head' : 'hero';
+      b.t0 = (g === 'head' ? 0.15 : 0) + gi[g] * (g === 'head' ? 0.12 : 0.22);
+      gi[g]++;
+    });
+
+    // Scroll mapping.
+    let vh = window.innerHeight, maxScroll = 1;
+    const measure = () => {
+      vh = window.innerHeight;
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      items.forEach((b) => {
+        const r = b.el.getBoundingClientRect();
+        b.hidden = r.width === 0 && r.height === 0;
+        b.top = r.top + window.scrollY;
+      });
+      items.filter((b) => !b.auto).forEach((b) => {
+        b.span = b.kind === 'text' ? Math.min(420, Math.max(140, b.chars.length * 2.2)) : b.kind === 'box' ? 260 : 160;
+        if (b.parent && !b.parent.auto) b.start = b.parent.start + b.parent.span * 0.75 + b.idx * 45;
+        else b.start = b.top - vh * 0.88;
+      });
+    };
+
+    // ——— rendering of one item at progress p
+    const render = (b: B) => {
+      const p = b.p;
+      if (Math.abs(p - b.drawn) < 0.001) return;
+      b.drawn = p;
+      const st = b.el.style;
+      if (b.kind === 'text') {
+        st.opacity = p > 0 ? '1' : '0';
+        const n = Math.round(p * b.chars.length);
+        if (n !== b.shown) {
+          const from = Math.max(0, Math.min(n, b.shown)), to = Math.max(n, b.shown);
+          for (let i = from; i < to && i < b.chars.length; i++) b.chars[i].classList.toggle('bc', i >= n);
+          b.shown = n;
+        }
+      } else if (b.kind === 'box') {
+        const q = Math.min(1, p / 0.7);
+        st.opacity = p > 0 ? String(0.35 + 0.65 * sm((p - 0.5) / 0.5)) : '0';
+        st.clipPath = q < 1 ? `inset(0 ${(1 - q) * 100}% ${(1 - q) * 100}% 0 round 24px)` : '';
+      } else if (b.kind === 'img') {
+        st.opacity = String(p);
+        st.transform = p < 1 ? `translateY(${(1 - p) * 24}px) scale(${0.94 + 0.06 * p})` : '';
+      } else if (b.kind === 'line') {
+        st.opacity = p > 0 ? '1' : '0';
+        st.transformOrigin = 'left center';
+        st.transform = p < 1 ? `scaleX(${p})` : '';
+      } else {
+        st.opacity = String(p);
+        st.transform = p < 1 ? `scale(${0.85 + 0.15 * p})` : '';
+      }
+      if (b.badge) {
+        if (p >= 1 && !b.badgeShown) showBadge(b);
+        if (p <= 0) b.badgeShown = false;
+      }
+    };
+
+    const showBadge = (b: B) => {
+      b.badgeShown = true;
+      const s = document.createElement('span');
+      s.className = 'bdg';
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = b.badge!;
+      s.style.opacity = '0';
+      s.style.transform = 'scale(.8)';
+      b.el.appendChild(s);
+      requestAnimationFrame(() => { s.style.opacity = '1'; s.style.transform = 'none'; });
+      window.setTimeout(() => { s.style.opacity = '0'; }, 2600);
+      window.setTimeout(() => s.remove(), 3200);
+    };
+
+    // Where the cursor's tip sits for an item in progress.
+    const point = (b: B): [number, number] => {
+      const r = b.el.getBoundingClientRect(), p = b.p;
+      if (b.kind === 'text') {
+        const n = Math.round(p * b.chars.length), c = b.chars[Math.max(0, n - 1)];
+        if (!c) return [r.left, r.top];
+        const cr = c.getBoundingClientRect();
+        return [n ? cr.right + 2 : cr.left, cr.top + cr.height * 0.55];
+      }
+      if (b.kind === 'box') { const q = Math.min(1, p / 0.7); return [r.left + r.width * q, r.top + r.height * q]; }
+      if (b.kind === 'img') return [r.left + r.width * 0.5 + (1 - p) * 120, r.top + r.height * 0.45 - (1 - p) * 80];
+      if (b.kind === 'line') return [r.left + r.width * p, r.top];
+      return [r.right - 4, r.top + r.height * 0.6];
+    };
+
+    // ——— loader
+    let seen = false;
+    try { seen = !!sessionStorage.getItem('loaderSeen'); } catch {}
+    const showLoader = root.classList.contains('loading') && !seen;
+    if (!showLoader) root.classList.remove('loading');
+    let loaded = document.readyState === 'complete';
+    window.addEventListener('load', () => { loaded = true; measure(); });
+    const T0 = performance.now();
+    let loaderDone = !showLoader, autoStart = showLoader ? Infinity : 0.1, loaderEnd = 0;
+
+    measure();
+    document.fonts?.ready.then(measure);
+    let rt = 0;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { measure(); wake(); }, 150); });
+    window.addEventListener('scroll', () => wake(), { passive: true });
+    new MutationObserver(() => wake()).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+    let raf = 0, idle = 0, finale = 0;
+    const wake = () => { idle = 0; if (!raf) raf = requestAnimationFrame(frame); };
+
+    function frame(now: number) {
+      raf = 0;
+      const t = (now - T0) / 1000;
+      const vw = window.innerWidth;
+      const pal = root.dataset.theme === 'light' ? LIGHT : DARK;
+      let moving = false;
+
+      // Loader phase
+      if (!loaderDone) {
+        const pct = Math.min(loaded ? 1 : 0.99, t / 1.8);
+        loaderLabel.textContent = `${loader.dataset.label} · ${Math.round(pct * 100)} %`;
+        if ((pct >= 1 && t > 1.8) || t > 4.5) {
+          loaderDone = true;
+          loaderEnd = t;
+          autoStart = t + 0.35;
+          loader.style.opacity = '0';
+          window.setTimeout(() => { root.classList.remove('loading'); loader.style.opacity = ''; measure(); }, 600);
+          try { sessionStorage.setItem('loaderSeen', '1'); } catch {}
+        }
+        moving = true;
+      }
+
+      // Targets
+      const eff = window.scrollY + vh * 0.9 * Math.pow(Math.min(1, window.scrollY / maxScroll), 6);
+      let sum = 0, count = 0, autoBusy = false;
+      for (const b of items) {
+        if (b.hidden) { if (b.p !== 1) { b.p = 1; render(b); } continue; }
+        if (b.auto) {
+          b.target = clamp((t - autoStart - b.t0) / b.dur);
+          b.p = b.target;
+          if (b.p < 1) autoBusy = true;
+        } else {
+          b.target = clamp((eff - b.start) / b.span);
+          const d = b.target - b.p;
+          b.p = Math.abs(d) < 0.002 ? b.target : b.p + d * 0.2;
+        }
+        if (b.p !== b.target || b.auto && b.p < 1) moving = true;
+        render(b);
+        sum += b.p; count++;
+      }
+      const total = count ? sum / count : 1;
+      bar.style.transform = `scaleX(${total})`;
+      progressBox.style.opacity = loaderDone && t > autoStart ? '1' : '0';
+      hint.style.opacity = loaderDone && !autoBusy && t > autoStart && window.scrollY < 40 ? '1' : '0';
+
+      // Finale: everything built and the end of the page reached
+      const atEnd = window.scrollY >= maxScroll - 6 && total > 0.995;
+      finale += ((atEnd ? 1 : 0) - finale) * 0.08;
+      if (Math.abs((atEnd ? 1 : 0) - finale) > 0.005) moving = true;
+      if (atEnd) moving = true;
+
+      // Cursor assignment
+      for (const c of curs) c.busy = false;
+      for (const b of items) {
+        const active = !b.hidden && b.p > 0 && b.p < 1;
+        if (!active || b.cursor >= N) { b.cursor = -1; continue; }
+        if (b.cursor >= 0 && !curs[b.cursor].busy) { curs[b.cursor].busy = true; continue; }
+        const pool = POOLS[b.kind].filter((i) => i < N);
+        let pick = pool.find((i) => !curs[i].busy);
+        if (pick === undefined) pick = curs.find((c) => !c.busy)?.i;
+        b.cursor = pick ?? -1;
+        if (pick !== undefined) curs[pick].busy = true;
+      }
+      const owner = new Map<number, B>();
+      for (const b of items) if (b.cursor >= 0) owner.set(b.cursor, b);
+
+      const fr = finaleTarget?.getBoundingClientRect();
+      for (const c of curs) {
+        const col = pal[c.i % pal.length];
+        if (c.color !== col) { c.el.style.color = col; c.sel.style.color = col; c.color = col; }
+        const ang = t * 0.85 + (c.i / N) * Math.PI * 2;
+        let tx: number, ty: number, op = 1, ease = 0.28;
+        const b = owner.get(c.i);
+        if (!loaderDone || t < autoStart) {
+          const rx = Math.min(vw * 0.32, 300) + (c.i % 3) * 26, ry = Math.min(vh * 0.3, 230) + (c.i % 3) * 20;
+          tx = vw / 2 + Math.cos(ang) * rx; ty = vh / 2 + Math.sin(ang) * ry;
+          ease = loaderDone ? 0.1 : 1;
+        } else if (b) {
+          [tx, ty] = point(b);
+        } else {
+          const a = (c.i / N) * Math.PI * 2 - 1.2;
+          tx = vw / 2 + Math.cos(a) * vw * 0.46; ty = vh / 2 + Math.sin(a) * vh * 0.42;
+          op = 0.4; ease = 0.08;
+        }
+        if (finale > 0.01 && fr) {
+          const k = c.i % 3, ox = fr.left + fr.width / 2 + Math.cos(ang) * (fr.width / 2 + 40 + k * 22), oy = fr.top + fr.height / 2 + Math.sin(ang) * (fr.height / 2 + 36 + k * 16);
+          tx += (ox - tx) * finale; ty += (oy - ty) * finale; op = op + (1 - op) * finale; ease = Math.max(ease, 0.2);
+        }
+        const dx = tx - c.x, dy = ty - c.y;
+        if (Math.abs(dx) + Math.abs(dy) > 0.4) moving = true;
+        c.x += dx * ease; c.y += dy * ease;
+        c.el.style.transform = `translate(${c.x - 2}px, ${c.y - 2}px)`;
+        c.el.style.opacity = String(op);
+        // dashed frame while drawing a card or dropping the photo
+        if (b && (b.kind === 'box' || b.kind === 'img')) {
+          const r = b.el.getBoundingClientRect(), q = b.kind === 'box' ? Math.min(1, b.p / 0.7) : 1;
+          c.sel.style.transform = `translate(${r.left}px, ${r.top}px)`;
+          c.sel.style.width = r.width * q + 'px';
+          c.sel.style.height = r.height * q + 'px';
+          c.sel.style.opacity = '1';
+        } else c.sel.style.opacity = '0';
+      }
+
+      idle = moving ? 0 : idle + 1;
+      if (idle < 20) raf = requestAnimationFrame(frame);
+    }
+    wake();
+  }
+</script>

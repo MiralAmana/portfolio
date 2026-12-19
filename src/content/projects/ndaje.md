@@ -14,4 +14,6 @@ tech: [HTML, CSS, JavaScript, Google Apps Script, Google Sheets, Vercel]
 note: "In development."
 note_fr: "En développement."
 order: 7
+badge: "✓ €0 hosting"
+badge_fr: "✓ 0 € d'hébergement"
 ---

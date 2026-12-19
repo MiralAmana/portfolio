@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { t, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const s = t(lang).numbers;
+const projectCount = (await getCollection('projects')).length;
+const items = s.items.map((it) => ({ ...it, value: it.value.replace('{projects}', String(projectCount)) }));
+---
+
+<section id="numbers" class="px-6 sm:px-10 py-28 lg:py-36 border-t border-line" aria-labelledby="numbers-title">
+  <div class="max-w-6xl mx-auto">
+    <SectionHeading id="numbers-title" eyebrow={s.eyebrow} title={s.title} />
+
+    <div class="mt-14 h-px bg-line" data-build="line" aria-hidden="true"></div>
+    <ul class="grid grid-cols-2 lg:grid-cols-4">
+      {
+        items.map((it, i) => (
+          <li class:list={['pt-10 pr-6', i > 0 && 'lg:border-l lg:border-line lg:pl-8', i % 2 === 1 && 'border-l border-line pl-6 lg:pl-8']}>
+            <p
+              class:list={['font-display font-light leading-none text-[clamp(3.5rem,9vw,7rem)]', i === 1 ? 'text-accent' : 'text-ink']}
+              data-build="text"
+            >
+              {it.value}
+            </p>
+            <p class="mt-5 max-w-[16rem] text-muted leading-relaxed" data-build="text">
+              {it.label}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -19,14 +19,14 @@ const links = contactLinks
       id="contact-title"
       class="font-display font-light leading-[1.02] text-ink text-[clamp(2.6rem,8.5vw,6.5rem)] reveal"
     >
-      {s.line1}<br />
-      <span class="text-muted">{s.line2}</span>
+      <span data-build="text">{s.line1}</span><br />
+      <span class="text-muted" data-build="text">{s.line2}</span>
     </h2>
 
     <ul class="mt-16 flex flex-wrap gap-x-10 gap-y-4 reveal" style="--rd: 0.15s">
       {
         links.map((l) => (
-          <li>
+          <li data-build="pop">
             <a
               href={l.href}
               target={l.href.startsWith('http') ? '_blank' : undefined}
@@ -39,7 +39,7 @@ const links = contactLinks
           </li>
         ))
       }
-      <li>
+      <li data-build="pop">
         <button
           type="button"
           data-share-open

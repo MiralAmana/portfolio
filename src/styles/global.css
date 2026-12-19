@@ -1,18 +1,43 @@
 @import "tailwindcss";
 
+/* Palette "Chocolat bonbon": chocolate, beige, candy pink and blue.
+   Dark theme by default; the light theme overrides the same tokens below. */
 @theme {
-  --color-bg: #050506;
-  --color-surface: rgba(255, 255, 255, 0.055);
-  --color-ink: #f4f3f1;
-  --color-muted: #a8a8b3;
-  --color-accent: #a5b4fc;
-  --color-line: rgba(255, 255, 255, 0.11);
+  --color-bg: #1e140f;
+  --color-card: #2a1c15;
+  --color-surface: rgba(244, 231, 215, 0.05);
+  --color-ink: #f4e7d7;
+  --color-muted: #bfa892;
+  --color-accent: #ff8fc4;
+  --color-blue: #7fa7ff;
+  --color-pop: #ff8fc4;
+  --color-on-pop: #1e140f;
+  --color-line: rgba(244, 231, 215, 0.12);
 
   --font-display: "Fraunces", serif;
   --font-sans: "Inter", -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 
-  --shadow-glass: 0 8px 40px -12px rgba(0, 0, 0, 0.6);
+  --shadow-glass: 0 8px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Light theme: same palette, lighter ground. Pink text uses a deeper shade so it stays readable on beige. */
+:root[data-theme='light'] {
+  --color-bg: #f7eee4;
+  --color-card: #fff9f3;
+  --color-surface: rgba(255, 249, 243, 0.75);
+  --color-ink: #2b1d16;
+  --color-muted: #6b5547;
+  --color-accent: #c2457f;
+  --color-blue: #3d63c9;
+  --color-pop: #ff8fc4;
+  --color-on-pop: #2b1d16;
+  --color-line: rgba(43, 29, 22, 0.13);
+  --shadow-glass: 0 10px 36px -18px rgba(43, 29, 22, 0.28);
+  color-scheme: light;
+}
+:root {
+  color-scheme: dark;
 }
 
 @layer base {
@@ -28,8 +53,8 @@
   body {
     background-color: var(--color-bg);
     background-image:
-      radial-gradient(900px 560px at 18% 0%, rgba(255, 255, 255, 0.05), transparent 60%),
-      radial-gradient(700px 500px at 100% 38%, rgba(255, 255, 255, 0.035), transparent 65%);
+      radial-gradient(900px 560px at 18% 0%, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 60%),
+      radial-gradient(700px 500px at 100% 38%, color-mix(in srgb, var(--color-blue) 6%, transparent), transparent 65%);
     background-attachment: fixed;
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -70,6 +95,12 @@
     letter-spacing: 0.25em;
     color: var(--color-muted);
   }
+}
+
+/* Smooth colour change when the theme is switched (not on first paint). */
+html.theme-anim,
+html.theme-anim * {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease !important;
 }
 
 html:has(dialog[open]) {

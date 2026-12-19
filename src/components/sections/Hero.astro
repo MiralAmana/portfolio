@@ -21,7 +21,7 @@ const tagline = s.tagline;
   >
     <!-- Text -->
     <div class="order-2 lg:order-1">
-      <p class="label-mono hero-reveal" style="--d: 0.1s">
+      <p class="label-mono hero-reveal" style="--d: 0.1s" data-build="text">
         {
           tagline.map((word, i) => (
             <>
@@ -36,6 +36,7 @@ const tagline = s.tagline;
         id="hero-title"
         class="mt-6 font-display font-light leading-[0.9] text-ink whitespace-nowrap text-[clamp(2.6rem,12.5vw,6rem)] lg:text-[clamp(4rem,7.2vw,7rem)]"
         aria-label={name}
+        data-build="text"
       >
         {
           letters.map((l, i) => (
@@ -53,6 +54,7 @@ const tagline = s.tagline;
       <p
         class="mt-8 max-w-md font-display italic text-xl sm:text-2xl leading-snug text-ink/85 hero-reveal"
         style="--d: 0.85s"
+        data-build="text"
       >
         {s.quote1}
         <span class="text-muted">{s.quote2}</span>
@@ -61,6 +63,7 @@ const tagline = s.tagline;
       <div class="mt-12 flex flex-wrap items-center gap-x-10 gap-y-5 hero-reveal" style="--d: 1.05s">
         <a
           href="#building"
+          data-build="pop"
           class="inline-flex items-center gap-3 label-mono hover:text-ink transition-colors duration-300 group"
         >
           <span class="block h-px w-10 bg-line group-hover:w-16 group-hover:bg-accent transition-all duration-500"></span>
@@ -70,7 +73,8 @@ const tagline = s.tagline;
         <a
           href={s.resumeHref}
           download
-          class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 label-mono text-ink transition-colors duration-300 hover:border-white/30 hover:text-ink"
+          data-build="pop"
+          class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 label-mono text-ink transition-colors duration-300 hover:border-ink/40 hover:text-ink"
         >
           {s.resume}
         </a>
@@ -81,32 +85,33 @@ const tagline = s.tagline;
     <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
       <div
         id="hero-stage"
+        data-build="img"
         class="relative w-full max-w-[420px] lg:max-w-[500px] aspect-[4/5] hero-reveal"
         style="--d: 0.2s"
       >
         <!-- halo -->
         <div
           class="absolute inset-[-10%] rounded-full pointer-events-none"
-          style="background: radial-gradient(closest-side, rgba(165,180,252,0.16), transparent 70%);"
+          style="background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 70%);"
           aria-hidden="true"
         >
         </div>
         <div
           class="absolute inset-[-6%] rounded-full pointer-events-none"
-          style="background: radial-gradient(closest-side, rgba(255,255,255,0.08), transparent 65%);"
+          style="background: radial-gradient(closest-side, color-mix(in srgb, var(--color-ink) 8%, transparent), transparent 65%);"
           aria-hidden="true"
         >
         </div>
 
         <!-- decorative motifs (parallax layers) -->
         <svg
-          class="absolute inset-[-8%] w-[116%] h-[116%] pointer-events-none"
+          class="absolute inset-[-8%] w-[116%] h-[116%] pointer-events-none text-accent"
           viewBox="0 0 600 720"
           fill="none"
           aria-hidden="true"
         >
           <g data-depth="0.5">
-            <g fill="#A5B4FC" opacity="0.35">
+            <g fill="currentColor" opacity="0.35">
               {
                 Array.from({ length: 5 }).flatMap((_, r) =>
                   Array.from({ length: 5 }).map((_, c) => (
@@ -115,24 +120,24 @@ const tagline = s.tagline;
                 )
               }
             </g>
-            <circle cx="120" cy="150" r="70" stroke="#A5B4FC" stroke-opacity="0.14" />
-            <circle cx="120" cy="150" r="110" stroke="#A5B4FC" stroke-opacity="0.07" />
+            <circle cx="120" cy="150" r="70" stroke="currentColor" stroke-opacity="0.14" />
+            <circle cx="120" cy="150" r="110" stroke="currentColor" stroke-opacity="0.07" />
           </g>
 
           <g data-depth="1">
             <!-- linear combination: v1, v2, v1+v2 -->
-            <g stroke="#A5B4FC" stroke-width="1" stroke-linecap="round" opacity="0.7">
+            <g stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.7">
               <line x1="70" y1="640" x2="170" y2="560" />
               <line x1="70" y1="640" x2="150" y2="655" />
               <line x1="170" y1="560" x2="250" y2="575" stroke-dasharray="3 5" opacity="0.6" />
               <line x1="150" y1="655" x2="250" y2="575" stroke-dasharray="3 5" opacity="0.6" />
               <line x1="70" y1="640" x2="250" y2="575" opacity="0.9" />
             </g>
-            <g fill="#A5B4FC">
+            <g fill="currentColor">
               <circle cx="70" cy="640" r="2.5" />
               <circle cx="250" cy="575" r="2.5" />
             </g>
-            <g font-family="'IBM Plex Mono', monospace" font-size="11" fill="#93939C">
+            <g font-family="'IBM Plex Mono', monospace" font-size="11" style="fill: var(--color-muted)">
               <text x="112" y="585">v₁</text>
               <text x="98" y="675">v₂</text>
               <text x="258" y="570">v₁ + v₂</text>
@@ -140,7 +145,7 @@ const tagline = s.tagline;
           </g>
 
           <g data-depth="1.6">
-            <g fill="#F4F3F1" opacity="0.5">
+            <g style="fill: var(--color-ink)" opacity="0.5">
               <circle cx="540" cy="330" r="2" />
               <circle cx="30" cy="330" r="1.6" />
               <circle cx="500" cy="600" r="2.2" />
@@ -151,7 +156,7 @@ const tagline = s.tagline;
               y="360"
               font-family="'IBM Plex Mono', monospace"
               font-size="10"
-              fill="#93939C"
+              style="fill: var(--color-muted)"
               opacity="0.8">(x, y) ∈ ℝ²</text
             >
           </g>
@@ -164,7 +169,7 @@ const tagline = s.tagline;
         >
           <div
             class="absolute inset-0"
-            style="background: linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 40%);"
+            style="background: linear-gradient(160deg, color-mix(in srgb, var(--color-ink) 10%, transparent), transparent 40%);"
           >
           </div>
         </div>
@@ -189,6 +194,7 @@ const tagline = s.tagline;
     class="hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-3 hero-reveal"
     style="--d: 1.3s"
     aria-hidden="true"
+    data-build="pop"
   >
     <span class="label-mono">{s.scroll}</span>
     <span class="block w-px h-10 bg-gradient-to-b from-muted to-transparent"></span>

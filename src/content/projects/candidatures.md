@@ -14,4 +14,6 @@ tech: [Node.js, discord.js, Groq API, Playwright, Nodemailer, PDFKit]
 note: "Personal tool, no public repository."
 note_fr: "Outil personnel, pas de dépôt public."
 order: 2
+badge: "✓ 59 checks"
+badge_fr: "✓ 59 vérifications"
 ---

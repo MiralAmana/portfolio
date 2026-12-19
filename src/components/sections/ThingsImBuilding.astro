@@ -1,14 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { homePath, loc, t, type Lang } from '../../i18n/ui';
+import { loc, t, type Lang } from '../../i18n/ui';
 
 interface Props {
   lang?: Lang;
 }
 const { lang = 'en' } = Astro.props;
 const s = t(lang).building;
-const labHref = `${homePath(lang)}#lab`;
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -28,22 +27,24 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
             <button
               type="button"
               data-open={`dialog-${p.id}`}
-              class="project-card glass group relative block h-full w-full cursor-pointer overflow-hidden rounded-3xl p-7 text-left transition-colors duration-300 hover:border-white/20 focus-visible:outline-2 focus-visible:outline-accent"
+              data-build="box"
+              data-badge={p.data.badge ? loc(p.data, 'badge', lang) : undefined}
+              class="project-card glass group relative block h-full w-full cursor-pointer overflow-hidden rounded-3xl p-7 text-left transition-colors duration-300 hover:border-accent/50 focus-visible:outline-2 focus-visible:outline-accent"
             >
               <span class="spot pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
-              <span class="relative block label-mono">{loc(p.data, 'kind', lang)}</span>
-              <span class="relative mt-5 block font-display text-3xl font-light leading-tight text-ink">
+              <span class="relative block label-mono" data-build="text">{loc(p.data, 'kind', lang)}</span>
+              <span class="relative mt-5 block font-display text-3xl font-light leading-tight text-ink" data-build="text">
                 {p.data.name}
               </span>
-              <span class="relative mt-3 block text-muted leading-relaxed">{loc(p.data, 'tagline', lang)}</span>
+              <span class="relative mt-3 block text-muted leading-relaxed" data-build="text">{loc(p.data, 'tagline', lang)}</span>
               <span class="relative mt-8 flex flex-wrap gap-2">
                 {p.data.tech.slice(0, 4).map((t) => (
-                  <span class="rounded-full border border-line px-3 py-1 font-mono text-[10.5px] tracking-wide text-muted">
+                  <span class="rounded-full border border-line px-3 py-1 font-mono text-[10.5px] tracking-wide text-muted" data-build="pop">
                     {t}
                   </span>
                 ))}
               </span>
-              <span class="relative mt-8 inline-flex items-center gap-2 label-mono transition-colors group-hover:text-ink">
+              <span class="relative mt-8 inline-flex items-center gap-2 label-mono transition-colors group-hover:text-ink" data-build="text">
                 {s.view} <span aria-hidden="true">→</span>
               </span>
             </button>
@@ -51,15 +52,6 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         ))
       }
 
-      <li class="reveal" style={`--rd: ${projects.length * 0.08}s`}>
-        <div class="h-full rounded-3xl border border-dashed border-line p-7">
-          <p class="label-mono">{s.experiments}</p>
-          <p class="mt-5 font-display text-2xl font-light text-ink/80">{s.experimentsText}</p>
-          <a href={labHref} class="mt-8 inline-flex items-center gap-2 label-mono hover:text-ink transition-colors">
-            {s.openLab} <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </li>
     </ul>
   </div>
 
@@ -68,13 +60,13 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       <dialog
         id={`dialog-${p.id}`}
         aria-labelledby={`title-${p.id}`}
-        class="project-dialog m-auto w-[calc(100%-2rem)] max-w-3xl max-h-[88dvh] overflow-y-auto rounded-3xl border border-line bg-[rgba(12,12,14,0.94)] p-0 text-ink shadow-glass backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        class="project-dialog m-auto w-[calc(100%-2rem)] max-w-3xl max-h-[88dvh] overflow-y-auto rounded-3xl border border-line bg-card p-0 text-ink shadow-glass backdrop:bg-black/70 backdrop:backdrop-blur-sm"
       >
         <div class="relative p-7 sm:p-10">
           <form method="dialog" class="absolute right-5 top-5">
             <button
               aria-label={t(lang).common.close}
-              class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line text-muted transition-colors hover:text-ink hover:border-white/25"
+              class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line text-muted transition-colors hover:text-ink hover:border-ink/30"
             >
               <span aria-hidden="true">✕</span>
             </button>
@@ -178,7 +170,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s;
   }
   .spot {
-    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.1), transparent 65%);
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 65%);
   }
 </style>
 

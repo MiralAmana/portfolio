@@ -24,6 +24,8 @@ const projects = defineCollection({
     live: z.string().url().optional(),
     note: z.string().optional(),
     note_fr: z.string().optional(),
+    badge: z.string().optional(),
+    badge_fr: z.string().optional(),
     status: z.enum(['building', 'shipped', 'placeholder']).default('building'),
     order: z.number().default(0)
   })

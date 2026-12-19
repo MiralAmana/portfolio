@@ -23,8 +23,8 @@ const en = {
     description:
       "I design and build software, automation, data and AI solutions, from the problem to the working product. Portfolio of Charlize: web apps, desktop apps, automations and AI agents."
   },
-  common: { skip: 'Skip to content', close: 'Close', toggleNav: 'Toggle navigation', primary: 'Primary', mobile: 'Mobile', language: 'Language' },
-  nav: { mind: 'Expertise', learning: 'Learning', building: 'Work', lab: 'Lab', thoughts: 'Thoughts', about: 'About', contact: 'Contact' },
+  common: { skip: 'Skip to content', close: 'Close', toggleNav: 'Toggle navigation', primary: 'Primary', mobile: 'Mobile', language: 'Language', themeToggle: 'Switch between light and dark theme' },
+  nav: { mind: 'Expertise', learning: 'Learning', building: 'Work', numbers: 'Numbers', method: 'Method', lab: 'Lab', thoughts: 'Thoughts', about: 'About', contact: 'Contact' },
   hero: {
     tagline: ['AI', 'AUTOMATION', 'DATA', 'SOFTWARE', 'MATHEMATICS'],
     quote1: 'I build software, automation and AI solutions.',
@@ -115,7 +115,29 @@ const en = {
       'My work ranges from an infrastructure of AI agents that builds applications and a job-application automation tool, to multi-school platforms and an offline management app delivered to a client.'
     ]
   },
-  contact: { line1: 'Have a problem to solve?', line2: "Let's build the solution.", email: 'Email' },
+  numbers: {
+    eyebrow: 'Numbers',
+    title: 'What that means, concretely.',
+    items: [
+      { value: '{projects}', label: 'projects built, from the need to the product' },
+      { value: '940', label: 'automated tests and checks' },
+      { value: '2', label: 'multi-school platforms' },
+      { value: '2', label: 'applications delivered to clients' }
+    ]
+  },
+  method: {
+    eyebrow: 'Method',
+    title: 'From the problem to a product that works.',
+    intro: 'I start from the real need, then choose the tools. Never the other way round.',
+    steps: [
+      { n: '01', title: 'Understand', text: "Who uses it, what is blocking today, what is costing time.", example: 'Havre de Paix: an Excel file that had become fragile' },
+      { n: '02', title: 'Design', text: 'I choose the architecture and the tools to fit the reality on the ground.', example: "Présence: offline-first, because classrooms don't always have a connection" },
+      { n: '03', title: 'Build', text: 'Code tested at every step, to move forward without breaking what works.', example: "Cherry's Worlds: 397 automated tests" },
+      { n: '04', title: 'Deliver', text: 'A product used for real, not a demo that stays on my computer.', example: 'Présence and Havre de Paix: delivered, used by their clients' }
+    ]
+  },
+  build: { loading: 'Loading', hint: 'Scroll: the portfolio builds itself as you go' },
+  contact: { line1: 'Have a problem to solve?', line2: "Let's build the solution together.", email: 'Email' },
   share: {
     button: 'Share',
     title: 'Scan to open my portfolio',
@@ -136,8 +158,8 @@ const fr: typeof en = {
     description:
       "Je conçois et construis des solutions logicielles, d'automatisation, data et IA, du problème au produit fonctionnel. Portfolio de Charlize : applications web, applications de bureau, automatisations et agents IA."
   },
-  common: { skip: 'Aller au contenu', close: 'Fermer', toggleNav: 'Ouvrir ou fermer la navigation', primary: 'Principale', mobile: 'Mobile', language: 'Langue' },
-  nav: { mind: 'Expertise', learning: 'Apprentissage', building: 'Réalisations', lab: 'Lab', thoughts: 'Réflexions', about: 'À propos', contact: 'Contact' },
+  common: { skip: 'Aller au contenu', close: 'Fermer', toggleNav: 'Ouvrir ou fermer la navigation', primary: 'Principale', mobile: 'Mobile', language: 'Langue', themeToggle: 'Passer du thème clair au thème sombre' },
+  nav: { mind: 'Expertise', learning: 'Apprentissage', building: 'Réalisations', numbers: 'Chiffres', method: 'Méthode', lab: 'Lab', thoughts: 'Réflexions', about: 'À propos', contact: 'Contact' },
   hero: {
     tagline: ['IA', 'AUTOMATISATION', 'DATA', 'LOGICIEL', 'MATHÉMATIQUES'],
     quote1: "Je construis des solutions logicielles, d'automatisation et d'IA.",
@@ -228,7 +250,29 @@ const fr: typeof en = {
       "Mon travail va d'une infrastructure d'agents IA qui construit des applications et d'un outil d'automatisation des candidatures, à des plateformes multi-écoles et une application de gestion hors-ligne livrée à une cliente."
     ]
   },
-  contact: { line1: 'Un problème à résoudre ?', line2: 'Construisons la solution.', email: 'E-mail' },
+  numbers: {
+    eyebrow: 'En chiffres',
+    title: 'Ce que ça représente, concrètement.',
+    items: [
+      { value: '{projects}', label: 'projets construits, du besoin au produit' },
+      { value: '940', label: 'tests et vérifications automatisés' },
+      { value: '2', label: 'plateformes multi-écoles' },
+      { value: '2', label: 'applications livrées à des clients' }
+    ]
+  },
+  method: {
+    eyebrow: 'Ma méthode',
+    title: 'Du problème au produit qui marche.',
+    intro: "Je pars du besoin réel, puis je choisis les outils. Jamais l'inverse.",
+    steps: [
+      { n: '01', title: 'Comprendre', text: "Qui l'utilise, ce qui bloque aujourd'hui, ce qui coûte du temps.", example: 'Havre de Paix : un fichier Excel devenu fragile' },
+      { n: '02', title: 'Concevoir', text: "Je choisis l'architecture et les outils en fonction du terrain.", example: "Présence : hors-ligne, car les classes n'ont pas toujours de réseau" },
+      { n: '03', title: 'Construire', text: 'Du code testé à chaque étape, pour avancer sans casser ce qui marche.', example: "Cherry's Worlds : 397 tests automatisés" },
+      { n: '04', title: 'Livrer', text: 'Un produit utilisé pour de vrai, pas une démo qui reste sur mon ordinateur.', example: 'Présence et Havre de Paix : livrées, utilisées par leurs clients' }
+    ]
+  },
+  build: { loading: 'Chargement', hint: 'Scrollez : le portfolio se construit sous vos yeux' },
+  contact: { line1: 'Un problème à résoudre ?', line2: 'Construisons la solution ensemble.', email: 'E-mail' },
   share: {
     button: 'Partager',
     title: 'Scannez pour ouvrir mon portfolio',
