@@ -169,6 +169,12 @@ const s = t(lang).build;
     transform-origin: left;
     transform: scaleX(0);
   }
+  /* Keep the open mobile menu clean. */
+  html:has(#mobile-nav.open) #construct-layer,
+  html:has(#mobile-nav.open) #construct-hint,
+  html:has(#mobile-nav.open) #construct-progress {
+    visibility: hidden;
+  }
   @media (max-width: 640px) {
     #construct-hint {
       font-size: 10px;

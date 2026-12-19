@@ -108,10 +108,14 @@ const navLinks = [
     </div>
   </div>
 
+</header>
+
+<!-- Outside the header on purpose: the header's backdrop blur would trap this fixed overlay
+     inside the 92px bar on iPhone (Safari). The header stays above it so the close button works. -->
   <nav
     id="mobile-nav"
     aria-label={s.common.mobile}
-    class="lg:hidden fixed inset-0 bg-bg/98 backdrop-blur-[18px] flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-opacity duration-300"
+    class="lg:hidden fixed inset-0 z-40 pt-24 bg-bg/98 backdrop-blur-[18px] flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-opacity duration-300"
   >
     {
       navLinks.map((link) => (
@@ -130,7 +134,6 @@ const navLinks = [
       {other === 'fr' ? 'Français' : 'English'}
     </a>
   </nav>
-</header>
 
 <style>
   /* Always blurred so page content can never sit crisp and legible behind the fixed
@@ -218,9 +221,9 @@ const navLinks = [
     toggle.setAttribute('aria-expanded', String(!!isOpen));
     if (bars) {
       if (isOpen) {
-        (bars[0] as HTMLElement).style.transform = 'translateY(6.5px) rotate(45deg)';
+        (bars[0] as HTMLElement).style.transform = 'translateY(7px) rotate(45deg)';
         (bars[1] as HTMLElement).style.opacity = '0';
-        (bars[2] as HTMLElement).style.transform = 'translateY(-6.5px) rotate(-45deg)';
+        (bars[2] as HTMLElement).style.transform = 'translateY(-7px) rotate(-45deg)';
       } else {
         closeMenu();
       }
