@@ -10,6 +10,8 @@ const { lang = 'en' } = Astro.props;
 const s = t(lang).building;
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const main = projects.filter((p) => !p.data.side);
+const side = projects.filter((p) => p.data.side);
 ---
 
 <section
@@ -22,7 +24,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
     <ul class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {
-        projects.map((p, i) => (
+        main.map((p, i) => (
           <li class="reveal" style={`--rd: ${i * 0.08}s`}>
             <button
               type="button"
@@ -51,8 +53,36 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           </li>
         ))
       }
-
     </ul>
+
+    {
+      side.length > 0 && (
+        <div class="mt-20">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-line pt-8">
+            <h3 class="label-mono" data-build="text">{s.sideTitle}</h3>
+            <p class="text-sm text-muted" data-build="text">{s.sideIntro}</p>
+          </div>
+          <ul class="mt-6 grid gap-4 md:grid-cols-2">
+            {side.map((p) => (
+              <li>
+                <button
+                  type="button"
+                  data-open={`dialog-${p.id}`}
+                  data-build="box"
+                  class="group flex w-full cursor-pointer items-center justify-between gap-6 rounded-2xl border border-line px-6 py-5 text-left transition-colors duration-300 hover:border-accent/50 focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  <span class="block">
+                    <span class="block font-display text-2xl font-light text-ink" data-build="text">{p.data.name}</span>
+                    <span class="mt-1 block text-sm leading-relaxed text-muted" data-build="text">{loc(p.data, 'tagline', lang)}</span>
+                  </span>
+                  <span class="label-mono shrink-0 transition-colors group-hover:text-ink" aria-hidden="true">→</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
   </div>
 
   {
@@ -122,27 +152,29 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
             </div>
           )}
 
-          <div class="mt-10">
-            <p class="label-mono">{s.screenshots}</p>
-            {p.data.screenshots.length > 0 ? (
-              <div class="mt-3 grid gap-3 sm:grid-cols-2">
-                {p.data.screenshots.map((src, i) => (
-                  <img
-                    src={src}
-                    alt={s.shotAlt(p.data.name, i + 1)}
-                    width="1600"
-                    loading="lazy"
-                    decoding="async"
-                    class:list={['h-auto w-full rounded-2xl border border-line', i === 0 && 'sm:col-span-2']}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div class="mt-3 flex h-32 items-center justify-center rounded-2xl border border-dashed border-line">
-                <span class="label-mono">{s.soon}</span>
-              </div>
-            )}
-          </div>
+          {(p.data.screenshots.length > 0 || p.data.mobile.length === 0) && (
+            <div class="mt-10">
+              <p class="label-mono">{s.screenshots}</p>
+              {p.data.screenshots.length > 0 ? (
+                <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                  {p.data.screenshots.map((src, i) => (
+                    <img
+                      src={src}
+                      alt={s.shotAlt(p.data.name, i + 1)}
+                      width="1600"
+                      loading="lazy"
+                      decoding="async"
+                      class:list={['h-auto w-full rounded-2xl border border-line', i === 0 && 'sm:col-span-2']}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div class="mt-3 flex h-32 items-center justify-center rounded-2xl border border-dashed border-line">
+                  <span class="label-mono">{s.soon}</span>
+                </div>
+              )}
+            </div>
+          )}
 
           {p.data.mobile.length > 0 && (
             <div class="mt-10">

@@ -21,6 +21,8 @@ const projects = defineCollection({
     screenshots: z.array(z.string()).default([]),
     /** Phone screenshots, shown side by side in the project dialog. */
     mobile: z.array(z.string()).default([]),
+    /** Personal side project: shown in the smaller « Projets perso » row. */
+    side: z.boolean().default(false),
     video: z.string().optional(),
     github: z.string().url().optional(),
     live: z.string().url().optional(),
@@ -66,15 +68,4 @@ const learning = defineCollection({
   })
 });
 
-const thoughts = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/thoughts' }),
-  schema: z.object({
-    question: z.string(),
-    question_fr: z.string().optional(),
-    order: z.number().default(0),
-    date: z.date().optional(),
-    published: z.boolean().default(false)
-  })
-});
-
-export const collections = { projects, knowledge, learning, thoughts };
+export const collections = { projects, knowledge, learning };

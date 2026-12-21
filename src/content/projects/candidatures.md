@@ -13,7 +13,7 @@ solution_fr: "Un bot Discord collecte les offres, Groq les note, une lettre de m
 tech: [Node.js, discord.js, Groq API, Playwright, Nodemailer, PDFKit]
 note: "Personal tool, no public repository."
 note_fr: "Outil personnel, pas de dépôt public."
-order: 2
+order: 6
 badge: "✓ 59 checks"
 badge_fr: "✓ 59 vérifications"
 ---

@@ -3,7 +3,7 @@ export const languages: Lang[] = ['en', 'fr'];
 
 export const homePath = (lang: Lang) => (lang === 'fr' ? '/fr/' : '/');
 
-/** Path of the same page in another language: "/thoughts/x/" <-> "/fr/thoughts/x/". */
+/** Path of the same page in another language: "/x/" <-> "/fr/x/". */
 export function altPath(pathname: string, target: Lang): string {
   const bare = pathname.replace(/^\/fr(?=\/|$)/, '') || '/';
   return target === 'fr' ? `/fr${bare === '/' ? '/' : bare}` : bare;
@@ -24,7 +24,7 @@ const en = {
       "I design and build software, automation, data and AI solutions, from the problem to the working product. Portfolio of Charlize: web apps, desktop apps, automations and AI agents."
   },
   common: { skip: 'Skip to content', close: 'Close', toggleNav: 'Toggle navigation', primary: 'Primary', mobile: 'Mobile', language: 'Language', themeToggle: 'Switch between light and dark theme' },
-  nav: { mind: 'Expertise', learning: 'Learning', building: 'Work', numbers: 'Numbers', method: 'Method', lab: 'Lab', thoughts: 'Thoughts', about: 'About', contact: 'Contact' },
+  nav: { mind: 'Expertise', learning: 'Learning', building: 'Work', numbers: 'Numbers', method: 'Method', lab: 'Lab', about: 'About', contact: 'Contact' },
   hero: {
     tagline: ['AI', 'AUTOMATION', 'DATA', 'SOFTWARE', 'MATHEMATICS'],
     quote1: 'I build software, automation and AI solutions.',
@@ -70,6 +70,8 @@ const en = {
     builtWith: 'Built with',
     screenshots: 'Screenshots',
     onPhone: 'On a phone',
+    sideTitle: 'Side projects',
+    sideIntro: 'Built for fun, and to learn something new each time.',
     soon: 'Screenshots coming soon',
     live: 'Live ↗',
     demo: 'Demo video',
@@ -96,15 +98,6 @@ const en = {
       hint: 'Drag the tips of v₁ and v₂. Try to line them up.',
       reset: 'Reset'
     }
-  },
-  thoughts: {
-    eyebrow: "Things I'm thinking about",
-    title: 'Questions I keep coming back to.',
-    intro: 'Each one is a page waiting to be written, as I understand more.',
-    read: 'Read',
-    soon: 'Coming soon',
-    back: "← Things I'm thinking about",
-    unwritten: "This one isn't written yet. It's a question I'm still working through."
   },
   about: {
     eyebrow: 'About',
@@ -138,7 +131,13 @@ const en = {
     ]
   },
   build: { loading: 'Loading', hint: 'Scroll: the portfolio builds itself as you go' },
-  contact: { line1: 'Have a problem to solve?', line2: "Let's build the solution together.", email: 'Email' },
+  contact: {
+    line1: 'Have a problem to solve?',
+    line2: "Let's build the solution together.",
+    email: 'Email',
+    lookingTitle: "What I'm looking for",
+    looking: 'A job in software, data or AI, and freelance missions: an app, an automation or an AI tool to build from start to finish.'
+  },
   share: {
     button: 'Share',
     title: 'Scan to open my portfolio',
@@ -160,7 +159,7 @@ const fr: typeof en = {
       "Je conçois et construis des solutions logicielles, d'automatisation, data et IA, du problème au produit fonctionnel. Portfolio de Charlize : applications web, applications de bureau, automatisations et agents IA."
   },
   common: { skip: 'Aller au contenu', close: 'Fermer', toggleNav: 'Ouvrir ou fermer la navigation', primary: 'Principale', mobile: 'Mobile', language: 'Langue', themeToggle: 'Passer du thème clair au thème sombre' },
-  nav: { mind: 'Expertise', learning: 'Apprentissage', building: 'Réalisations', numbers: 'Chiffres', method: 'Méthode', lab: 'Lab', thoughts: 'Réflexions', about: 'À propos', contact: 'Contact' },
+  nav: { mind: 'Expertise', learning: 'Apprentissage', building: 'Réalisations', numbers: 'Chiffres', method: 'Méthode', lab: 'Lab', about: 'À propos', contact: 'Contact' },
   hero: {
     tagline: ['IA', 'AUTOMATISATION', 'DATA', 'LOGICIEL', 'MATHÉMATIQUES'],
     quote1: "Je construis des solutions logicielles, d'automatisation et d'IA.",
@@ -206,6 +205,8 @@ const fr: typeof en = {
     builtWith: 'Technologies',
     screenshots: "Captures d'écran",
     onPhone: 'Sur téléphone',
+    sideTitle: 'Projets perso',
+    sideIntro: 'Construits pour le plaisir, et pour apprendre quelque chose de nouveau à chaque fois.',
     soon: "Captures d'écran bientôt disponibles",
     live: 'Démo en ligne ↗',
     demo: 'Vidéo de démo',
@@ -232,15 +233,6 @@ const fr: typeof en = {
       hint: 'Déplacez les pointes de v₁ et v₂. Essayez de les aligner.',
       reset: 'Réinitialiser'
     }
-  },
-  thoughts: {
-    eyebrow: 'Ce à quoi je réfléchis',
-    title: 'Des questions auxquelles je reviens sans cesse.',
-    intro: "Chacune est une page qui attend d'être écrite, à mesure que je comprends davantage.",
-    read: 'Lire',
-    soon: 'Bientôt',
-    back: '← Ce à quoi je réfléchis',
-    unwritten: "Celle-ci n'est pas encore écrite. C'est une question sur laquelle je travaille encore."
   },
   about: {
     eyebrow: 'À propos',
@@ -274,7 +266,13 @@ const fr: typeof en = {
     ]
   },
   build: { loading: 'Chargement', hint: 'Scrollez : le portfolio se construit sous vos yeux' },
-  contact: { line1: 'Un problème à résoudre ?', line2: 'Construisons la solution ensemble.', email: 'E-mail' },
+  contact: {
+    line1: 'Un problème à résoudre ?',
+    line2: 'Construisons la solution ensemble.',
+    email: 'E-mail',
+    lookingTitle: 'Ce que je recherche',
+    looking: 'Un poste en développement, data ou IA, et des missions freelance : une application, une automatisation ou un outil IA à construire de bout en bout.'
+  },
   share: {
     button: 'Partager',
     title: 'Scannez pour ouvrir mon portfolio',

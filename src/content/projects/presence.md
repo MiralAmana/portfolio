@@ -14,7 +14,7 @@ tech: [Next.js 15, TypeScript, Tailwind CSS, Supabase, PostgreSQL, Dexie, excelj
 screenshots: [/images/projects/presence-1.webp, /images/projects/presence-3.webp]
 mobile: [/images/projects/presence-2.webp, /images/projects/presence-m2.webp, /images/projects/presence-m3.webp]
 github: https://github.com/MiralAmana/efpt-ms-presence
-order: 5
+order: 1
 badge: "✓ Delivered · 183 tests"
 badge_fr: "✓ Livrée · 183 tests"
 note: "Delivered to the client."
